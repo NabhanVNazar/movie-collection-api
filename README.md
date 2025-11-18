@@ -103,7 +103,7 @@ movie-collection-api/
 
 1. **Clone the repository:**
    ```
-   git clone https://github.com/yourusername/movie-collection-api.git
+   git clone https://github.com/NabhanVNazar/movie-collection-api.git
    ```
 
 2. **Navigate to the project directory:**
@@ -138,7 +138,7 @@ movie-collection-api/
 - Genre-based movie counting and display
 
 ## GitHub Repository Link
-[https://github.com/yourusername/movie-collection-api](https://github.com/yourusername/movie-collection-api)
+[https://github.com/NabhanVNazar/movie-collection-api](https://github.com/NabhanVNazar/movie-collection-api)
 
 ## Author Information
 Nabhan
