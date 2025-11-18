@@ -1,0 +1,17 @@
+{
+  "name": "movie-collection-api",
+  "version": "1.0.0",
+  "description": "This movie collection features a curated selection of timeless classics and modern blockbusters spanning drama, action, and science fiction genres. I've included iconic films that have shaped cinema history alongside recent hits that showcase cutting-edge storytelling and visual effects. The collection emphasizes quality filmmaking with a mix of critically acclaimed directors and groundbreaking narratives.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

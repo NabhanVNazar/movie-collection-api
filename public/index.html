@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Movie Collection</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #content {
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .movie {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+    .movie:last-child {
+      border-bottom: none;
+    }
+    .classic {
+      background-color: #fff3cd;
+      border-left: 5px solid #ffc107;
+      padding-left: 10px;
+    }
+    .genre {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .genre:last-child {
+      border-bottom: none;
+    }
+    .error {
+      color: red;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to My Movie Collection</h1>
+  <div class="buttons">
+    <button id="viewAll">View All Movies</button>
+    <button id="viewClassics">View Classic Movies</button>
+    <button id="viewGenres">View Genres</button>
+  </div>
+  <div id="content"></div>
+
+  <script>
+    const contentDiv = document.getElementById('content');
+
+    // Function to display movies
+    function displayMovies(movies) {
+      contentDiv.innerHTML = '';
+      movies.forEach(movie => {
+        const movieDiv = document.createElement('div');
+        movieDiv.className = `movie ${movie.isClassic ? 'classic' : ''}`;
+        movieDiv.innerHTML = `
+          <h3>${movie.title}</h3>
+          <p><strong>Genre:</strong> ${movie.genre}</p>
+          <p><strong>Release Year:</strong> ${movie.releaseYear}</p>
+          <p><strong>Director:</strong> ${movie.director}</p>
+          ${movie.isClassic ? '<span style="color: #856404; font-weight: bold;">★ Classic</span>' : ''}
+        `;
+        contentDiv.appendChild(movieDiv);
+      });
+    }
+
+    // Function to display genres
+    function displayGenres(data) {
+      contentDiv.innerHTML = '';
+      data.genres.forEach(genre => {
+        const genreDiv = document.createElement('div');
+        genreDiv.className = 'genre';
+        genreDiv.innerHTML = `
+          <span><strong>${genre.name}</strong></span>
+          <span>${genre.movieCount} movie${genre.movieCount > 1 ? 's' : ''}</span>
+        `;
+        contentDiv.appendChild(genreDiv);
+      });
+    }
+
+    // Function to handle fetch errors
+    function handleError(error) {
+      contentDiv.innerHTML = `<div class="error">Error loading data: ${error.message}</div>`;
+    }
+
+    // Event listeners for buttons
+    document.getElementById('viewAll').addEventListener('click', () => {
+      fetch('/movies')
+        .then(response => response.json())
+        .then(displayMovies)
+        .catch(handleError);
+    });
+
+    document.getElementById('viewClassics').addEventListener('click', () => {
+      fetch('/movies/classics')
+        .then(response => response.json())
+        .then(displayMovies)
+        .catch(handleError);
+    });
+
+    document.getElementById('viewGenres').addEventListener('click', () => {
+      fetch('/movies/genres')
+        .then(response => response.json())
+        .then(displayGenres)
+        .catch(handleError);
+    });
+  </script>
+</body>
+</html>
